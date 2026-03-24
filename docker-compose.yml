@@ -1,0 +1,16 @@
+﻿services:
+  app:
+    image: alpine:3.20
+    command: ["sh","-c","echo 'search-service-ts-elasticsearch app container ready'; sleep infinity"]
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+  db:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.14.3
+    environment:
+      - discovery.type=single-node
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+      - xpack.security.enabled=false
+    ports:
+      - "9200:9200"
